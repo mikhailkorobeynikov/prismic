@@ -1,0 +1,9 @@
+# Prismic Go client
+> Typed, stdlib-only Go client for the Prismic Content API v2 (github.com/mikhailkorobeynikov/prismic)
+
+## Docs
+- [Agent guide](AGENTS.md)
+- [README](README.md)
+- [Prismic skill](skills/prismic/SKILL.md)
+- [Skill reference](skills/prismic/reference.md)
+- [Changelog](CHANGELOG.md)
