@@ -18,55 +18,55 @@ Requires Go 1.23+.
 package main
 
 import (
-	"context"
-	"fmt"
-	"log"
+"context"
+"fmt"
+"log"
 
-	"github.com/mikhailkorobeynikov/prismic"
-	"github.com/mikhailkorobeynikov/prismic/filter"
+"github.com/mikhailkorobeynikov/prismic"
+"github.com/mikhailkorobeynikov/prismic/filter"
 )
 
 func main() {
-	client, err := prismic.New("your-repo", prismic.WithToken("optional-access-token"))
-	if err != nil {
-		log.Fatal(err)
-	}
+client, err := prismic.New("your-repo", prismic.WithToken("optional-access-token"))
+if err != nil {
+log.Fatal(err)
+}
 
-	ctx := context.Background()
+ctx := context.Background()
 
-	doc, err := client.GetByUID(ctx, "page", "home", prismic.Query{}.WithLang("en-us"))
-	if err != nil {
-		log.Fatal(err)
-	}
-	fmt.Println(doc.UID, doc.Type)
+doc, err := client.GetByUID(ctx, "page", "home", prismic.Query{}.WithLang("en-us"))
+if err != nil {
+log.Fatal(err)
+}
+fmt.Println(doc.UID, doc.Type)
 
-	for d, err := range client.GetAll(ctx, prismic.Query{
-		Filters: []string{filter.AtType("page")},
-	}) {
-		if err != nil {
-			log.Fatal(err)
-		}
-		fmt.Println(d.ID)
-	}
+for d, err := range client.GetAll(ctx, prismic.Query{
+Filters: []string{filter.AtType("page")},
+}) {
+if err != nil {
+	log.Fatal(err)
+}
+fmt.Println(d.ID)
+}
 }
 ```
 
 ## Client API
 
-| Method | Purpose |
-|--------|---------|
-| `Get` | One search page |
-| `GetAll` | Iterator over all matching docs (`pageSize` defaults to 100) |
-| `GetFirst` | First match or `ErrNotFound` |
-| `GetByUID` / `GetByID` / `GetByIDs` | Lookup helpers |
-| `GetSingle` / `GetByTypeFirst` / `GetAllByType` | By custom type |
-| `GetAllByTag` / `GetAllByEveryTag` / `GetAllBySomeTags` | By tags |
-| `GetAllByUIDs` | By type + UID list |
-| `Repository` | API root (refs, languages, types) |
-| `GetRefs` / `GetMasterRef` / `GetRefByLabel` | Repo refs |
-| `GetReleases` / `GetReleaseByID` / `GetReleaseByLabel` | Non-master refs |
-| `GetTags` | Repository tags |
-| `InvalidateRef` | Clear cached master ref |
+| Method                                                  | Purpose                                                      |
+| ------------------------------------------------------- | ------------------------------------------------------------ |
+| `Get`                                                   | One search page                                              |
+| `GetAll`                                                | Iterator over all matching docs (`pageSize` defaults to 100) |
+| `GetFirst`                                              | First match or `ErrNotFound`                                 |
+| `GetByUID` / `GetByID` / `GetByIDs`                     | Lookup helpers                                               |
+| `GetSingle` / `GetByTypeFirst` / `GetAllByType`         | By custom type                                               |
+| `GetAllByTag` / `GetAllByEveryTag` / `GetAllBySomeTags` | By tags                                                      |
+| `GetAllByUIDs`                                          | By type + UID list                                           |
+| `Repository`                                            | API root (refs, languages, types)                            |
+| `GetRefs` / `GetMasterRef` / `GetRefByLabel`            | Repo refs                                                    |
+| `GetReleases` / `GetReleaseByID` / `GetReleaseByLabel`  | Non-master refs                                              |
+| `GetTags`                                               | Repository tags                                              |
+| `InvalidateRef`                                         | Clear cached master ref                                      |
 
 **Query builders:** `WithFilters`, `WithOrderings`, `WithLang`, `WithPage`, `WithPageSize`, `WithFetchLinks`, `WithGraphQuery`, `WithRoutes`, `WithBrokenRoute`, `WithRef` / `WithPreviewRef`, `WithRelease`, `WithAfter`, `WithIntegrationFieldsRef`.
 
@@ -78,7 +78,7 @@ func main() {
 
 ```go
 type PageData struct {
-	Title string `json:"title"`
+Title string `json:"title"`
 }
 
 data, err := prismic.Decode[PageData](doc)
@@ -94,9 +94,9 @@ Untyped: `prismic.AsMap(doc)`. Fetch + decode: `prismic.GetAllByType[T](ctx, cli
 
 ```go
 import (
-	"encoding/json"
+"encoding/json"
 
-	"github.com/mikhailkorobeynikov/prismic/slices"
+"github.com/mikhailkorobeynikov/prismic/slices"
 )
 
 reg := slices.NewRegistry()
@@ -114,9 +114,9 @@ Unknown slices error by default; `slices.WithSkipUnknown()` skips them silently.
 
 ```go
 import (
-	"github.com/mikhailkorobeynikov/prismic"
-	"github.com/mikhailkorobeynikov/prismic/field"
-	"github.com/mikhailkorobeynikov/prismic/richtext"
+"github.com/mikhailkorobeynikov/prismic"
+"github.com/mikhailkorobeynikov/prismic/field"
+"github.com/mikhailkorobeynikov/prismic/richtext"
 )
 
 var rich richtext.RichText
@@ -124,12 +124,12 @@ html := rich.AsHTML(func(l field.Link) string { return l.URL })
 title := rich.AsTitle()
 
 if field.IsFilledLink(link) {
-	href := field.AsLink(link, resolver)
-	attrs := field.AsLinkAttrs(link, resolver)
+href := field.AsLink(link, resolver)
+attrs := field.AsLinkAttrs(link, resolver)
 }
 src := img.Src(nil) // field.Image
 if ss, ok := img.WidthSrcSet(nil, false, nil); ok {
-	_ = ss.SrcSet
+_ = ss.SrcSet
 }
 
 href := prismic.AsDocumentLink(doc, resolver)
@@ -143,8 +143,8 @@ Offsets follow Prismic’s UTF-16 indexing. Lists, images, embeds, labels, neste
 
 ```go
 if webhook.Verify(body, secret) {
-	payload, _ := webhook.Parse(body)
-	_ = payload.MasterRef
+payload, _ := webhook.Parse(body)
+_ = payload.MasterRef
 }
 ```
 
